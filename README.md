@@ -75,6 +75,10 @@ git clone https://github.com/AdrianDeutsch/ConfigLens.git && cd ConfigLens
 dotnet pack src/ConfigLens.Cli -c Release -o ./artifacts
 dotnet tool install --global ConfigLens.Tool --prerelease --source ./artifacts
 
+# Try it on a small example with mistakes built in
+configlens scan tests/fixtures/MissingKeyApp
+
+# In your own solution
 configlens scan .                                  # rich console report + health score
 configlens scan . --fail-on error                  # exit 1 fails CI on any error-level finding
 configlens scan . --format sarif --output reports  # SARIF for the GitHub Security tab
@@ -86,8 +90,9 @@ configlens scan . --format sarif --output reports  # SARIF for the GitHub Securi
 
 ### Example output
 
-The code reads `App:Timeuot`; the configuration says `App:Timeout`. This is the real output for the
-fixture [`MissingKeyApp`](tests/fixtures/MissingKeyApp):
+The code reads `App:Timeuot`; the configuration says `App:Timeout`. Findings and score for the
+fixture [`MissingKeyApp`](tests/fixtures/MissingKeyApp), copied from a real run (the report also
+prints a header and a summary per rule):
 
 ```text
 $ configlens scan tests/fixtures/MissingKeyApp
