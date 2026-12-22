@@ -14,7 +14,6 @@
 
 <p align="center">
   <a href="https://github.com/AdrianDeutsch/ConfigLens/actions/workflows/ci.yml"><img src="https://github.com/AdrianDeutsch/ConfigLens/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/tests-221_passing-2dd4bf" alt="221 tests" />
   <img src="https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet" alt=".NET 10" />
   <img src="https://img.shields.io/badge/C%23-latest-239120" alt="C# latest" />
   <img src="https://img.shields.io/badge/architecture-Clean-2dd4bf" alt="Clean Architecture" />
@@ -69,52 +68,62 @@ CI on.
 
 ## 🚀 Quick start
 
-```bash
-dotnet tool install --global configlens
+ConfigLens is not on NuGet yet, so run it from source (needs the .NET 10 SDK):
 
+```bash
+git clone https://github.com/AdrianDeutsch/ConfigLens.git && cd ConfigLens
+dotnet pack src/ConfigLens.Cli -c Release -o ./artifacts
+dotnet tool install --global ConfigLens.Tool --prerelease --source ./artifacts
+
+# Try it on a small example with mistakes built in
+configlens scan tests/fixtures/MissingKeyApp
+
+# In your own solution
 configlens scan .                                  # rich console report + health score
 configlens scan . --fail-on error                  # exit 1 fails CI on any error-level finding
 configlens scan . --format sarif --output reports  # SARIF for the GitHub Security tab
 ```
 
-Gate a pull request with the GitHub Action:
-
-```yaml
-- uses: AdrianDeutsch/ConfigLens@v1
-  with:
-    path: .
-    fail-on: error
-```
-
-> [!IMPORTANT]
-> **Pre-release.** The NuGet package and GitHub Action ship with **v0.1 (milestone M5)**.
-> Until then, run it from source:
-> ```bash
-> git clone https://github.com/AdrianDeutsch/ConfigLens.git
-> dotnet run --project src/ConfigLens.Cli -- scan /path/to/your/solution
-> ```
+> [!WARNING]
+> The package named `ConfigLens` on nuget.org is a different project by another author.
+> This tool will be published as `ConfigLens.Tool` together with a GitHub Action (milestone M5).
 
 ### Example output
 
-```text
-ConfigLens 0.1.0 — scanned /srv/shop
+The code reads `App:Timeuot`; the configuration says `App:Timeout`. Findings and score for the
+fixture [`MissingKeyApp`](tests/fixtures/MissingKeyApp), copied from a real run (the report also
+prints a header and a summary per rule):
 
-╭───────┬──────────┬────────────┬─────────────────────┬──────────────────────────────────────────╮
-│ Rule  │ Severity │ Confidence │ Location            │ Message                                    │
-├───────┼──────────┼────────────┼─────────────────────┼──────────────────────────────────────────┤
-│ CL001 │ Error    │ High       │ Program.cs:14       │ 'Database:Host' is read in code but        │
-│       │          │            │                     │ missing from the configuration.            │
-│ CL004 │ Error    │ High       │ appsettings.json:3  │ Possible hardcoded secret in               │
-│       │          │            │                     │ 'ConnectionStrings:Default' (value 'Serv…')│
-│ CL007 │ Warning  │ Low        │ Program.cs:13       │ 'App:Timeuot' — did you mean 'App:Timeout'?│
-╰───────┴──────────┴────────────┴─────────────────────┴──────────────────────────────────────────╯
+```text
+$ configlens scan tests/fixtures/MissingKeyApp
+
+╭───────┬──────────┬────────────┬────────────────────┬─────────────────────────╮
+│ Rule  │ Severity │ Confidence │ Location           │ Message                 │
+├───────┼──────────┼────────────┼────────────────────┼─────────────────────────┤
+│ CL001 │ Error    │ High       │ Program.cs:13      │ Configuration key       │
+│       │          │            │                    │ 'App:Timeuot' is read   │
+│       │          │            │                    │ in code but missing     │
+│       │          │            │                    │ from the configuration. │
+│ CL001 │ Error    │ High       │ Program.cs:14      │ Configuration key       │
+│       │          │            │                    │ 'Database:Host' is read │
+│       │          │            │                    │ in code but missing     │
+│       │          │            │                    │ from the configuration. │
+│ CL003 │ Info     │ Medium     │ appsettings.json:4 │ Configuration key       │
+│       │          │            │                    │ 'App:Timeout' is never  │
+│       │          │            │                    │ read by the scanned     │
+│       │          │            │                    │ code.                   │
+│ CL007 │ Warning  │ Low        │ Program.cs:13      │ Key 'App:Timeuot' is    │
+│       │          │            │                    │ not found in            │
+│       │          │            │                    │ configuration, but      │
+│       │          │            │                    │ 'App:Timeout' is a      │
+│       │          │            │                    │ close match — possible  │
+│       │          │            │                    │ typo.                   │
+╰───────┴──────────┴────────────┴────────────────────┴─────────────────────────╯
 
 ╭─────────────────────────────╮
-│ Config Health Score: 76/100 │
+│ Config Health Score: 79/100 │
 ╰─────────────────────────────╯
 ```
-
-<!-- An animated demo GIF replaces this block at the v0.1 release. -->
 
 ---
 

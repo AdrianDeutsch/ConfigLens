@@ -5,7 +5,8 @@
     <AssemblyName>configlens</AssemblyName>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>configlens</ToolCommandName>
-    <PackageId>configlens</PackageId>
+    <!-- The plain id "ConfigLens" belongs to someone else on nuget.org. The command stays `configlens`. -->
+    <PackageId>ConfigLens.Tool</PackageId>
     <Description>ConfigLens cross-references your configuration files with the code that actually reads them — and finds the config bugs that only show up in production.</Description>
   </PropertyGroup>
 

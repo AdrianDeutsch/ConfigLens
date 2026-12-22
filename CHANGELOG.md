@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The tool will be published as `ConfigLens.Tool`; the id `ConfigLens` on nuget.org belongs to another project. The command stays `configlens`. The README no longer tells readers to install that other package.
+
+### Fixed
+
+- A fresh clone builds again: `Microsoft.SourceLink.GitHub` 10.0.400 replaces a version with a published advisory (GHSA-23fw-v26w-5fgq). New advisories now fail the build only in CI. A separate workflow runs CI once a week while the repository is active.
+
 ### Added
 
 - `configlens scan` CLI (M4): `--environments`, `--format console|json|html|sarif` (multiple allowed), `--output`, `--fail-on error|warning|none`, `--baseline` and `--write-baseline`; stable exit codes (0 clean, 1 findings at/above threshold, 2 tool error).
