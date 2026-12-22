@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- A fresh clone builds again: `Microsoft.SourceLink.GitHub` 10.0.400 replaces a version with a published advisory (GHSA-23fw-v26w-5fgq). New advisories now fail the build only in CI, which also runs weekly while the repository is active.
+- A fresh clone builds again: `Microsoft.SourceLink.GitHub` 10.0.400 replaces a version with a published advisory (GHSA-23fw-v26w-5fgq). New advisories now fail the build only in CI. A separate workflow runs CI once a week while the repository is active.
 
 ### Added
 
