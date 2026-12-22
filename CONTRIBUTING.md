@@ -22,7 +22,7 @@ dotnet test ConfigLens.slnx
 - **Architecture rules are enforced.** `Domain` references nothing, `Application` references only `Domain`, Roslyn types stay in `Infrastructure`. The architecture test suite fails the build on violations.
 - **Formatting.** Run `dotnet format ConfigLens.slnx` before pushing; CI verifies with `--verify-no-changes`.
 - **Design decisions** that affect architecture or public contracts are recorded as ADRs (MADR format) in `docs/adr/`.
-- **Warnings are errors.** The build treats all warnings as errors; do not suppress analyzers without a justifying comment.
+- **Warnings are errors.** The build treats all warnings as errors; do not suppress analyzers without a justifying comment. The one exception is the NuGet vulnerability audit (`NU1901`–`NU1904`): an error in CI, a warning on your machine.
 
 ## Proposing a new rule
 
